@@ -1,12 +1,4 @@
-// Lab L2 · result cards that fit portrait and landscape.
-//
-// Target widget tree (Steps 3–5):
-//   GradePage > Scaffold
-//     AppBar > Text('Lab L2 · <your student ID>')
-//     Padding(16) > Column
-//       Text('Average: …'), SizedBox(height: 16),
-//       Expanded > LayoutBuilder > (width > 600 ? Row : Column) of ResultCard
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'grade.dart';
 
@@ -17,15 +9,20 @@ class GradeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(title: 'Lab L2', home: GradePage());
+    return const MaterialApp(
+      title: 'Lab L2',
+      home: GradePage(),
+    );
   }
 }
 
-/// Made-up data (given). The long name checks that text wraps.
 const students = <Student>[
   Student(name: 'Nok Srisuk', score: 85),
   Student(name: 'Somchai Jaidee', nickname: 'Chai', score: 79.5),
-  Student(name: 'Supitcha Wongsawat-Rattanaporn Na Ayutthaya', score: 49.5),
+  Student(
+    name: 'Supitcha Wongsawat-Rattanaporn Na Ayutthaya',
+    score: 49.5,
+  ),
 ];
 
 class GradePage extends StatelessWidget {
@@ -36,46 +33,45 @@ class GradePage extends StatelessWidget {
   static const double breakpoint = 600;
 
   @override
-Widget build(BuildContext context) {
-  final avg = average(items);
+  Widget build(BuildContext context) {
+    final avg = average(items);
 
-  return Scaffold(
-    appBar: AppBar(title: const Text('Lab L2 · 67116046')),
-    body: Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Average: ${avg.toStringAsFixed(1)} · ${gradeFor(avg)}'),
-          const SizedBox(height: 16),
-          Expanded(
-  child: LayoutBuilder(
-    builder: (context, box) {
-      final cards = [
-        for (final student in items) ResultCard(student: student),
-      ];
-
-      if (box.maxWidth > breakpoint) {
-        return Row(
+    return Scaffold(
+      appBar: AppBar(title: const Text('Lab L2 · 67116046')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final card in cards) Expanded(child: card),
+            Text('Average: ${avg.toStringAsFixed(1)} · ${gradeFor(avg)}'),
+            const SizedBox(height: 16),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final cards = [
+                    for (final student in items) ResultCard(student: student),
+                  ];
+
+                  if (box.maxWidth > breakpoint) {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final card in cards) Expanded(child: card),
+                      ],
+                    );
+                  }
+
+                  return Column(children: cards);
+                },
+              ),
+            ),
           ],
-        );
-      }
-
-      return Column(children: cards);
-    },
-  ),
-),
-        ],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 }
 
-/// One result card.
 class ResultCard extends StatelessWidget {
   const ResultCard({super.key, required this.student});
 
@@ -83,32 +79,25 @@ class ResultCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO(Step 4): Card > Padding(16) > Row:
-    //   CircleAvatar(child: Text(student.grade)),
-    //   SizedBox(width: 16),
-    //   Expanded > Column(crossAxisAlignment: start):
-    //     Text(student.displayName), Text('Score: ${student.score.toStringAsFixed(1)}')
-    // Try it once WITHOUT Expanded on the long name: you will see the
-    // yellow-black overflow stripes. Then put Expanded back.
     return Card(
-  child: Padding(
-    padding: const EdgeInsets.all(16),
-    child: Row(
-      children: [
-        CircleAvatar(child: Text(student.grade)),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(student.displayName),
-              Text('Score: ${student.score.toStringAsFixed(1)}'),
-            ],
-          ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            CircleAvatar(child: Text(student.grade)),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(student.displayName),
+                  Text('Score: ${student.score.toStringAsFixed(1)}'),
+                ],
+              ),
+            ),
+          ],
         ),
-      ],
-    ),
-  ),
-); // placeholder
+      ),
+    );
   }
 }
