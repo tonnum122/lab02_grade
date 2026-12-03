@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lab02_grade/main.dart';
 
@@ -57,5 +57,5 @@ void main() {
       expect(tester.getRect(card).contains(tester.getBottomRight(name)), isTrue);
       expect(tester.takeException(), isNull);
     });
-  }, skip: 'TODO(Step 5): remove this skip when the layout is finished');
+  });
 }
